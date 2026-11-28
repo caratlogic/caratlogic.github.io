@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaratLogic - Release Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 50%, #2e7d32 100%);
+            padding: 40px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #f5f7f5;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .logo-row img {
+            height: 48px;
+            filter: brightness(0) invert(1);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .release-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 16px;
+        }
+
+        .release-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #81c784;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -10px auto 60px;
+            padding: 0 30px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+            border: 1px solid #e8ece8;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(46, 125, 50, 0.08);
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            width: 36px;
+            height: 36px;
+            background: #f0f7f3;
+            color: #2e7d32;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+
+        .feature-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            padding-right: 50px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin: 20px 0 4px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding: 8px 0 8px 28px;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .feature-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 8px;
+            background: #2e7d32;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .feature-list li strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .tag-new {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tag-enhanced {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f7f3, #e8f5e9);
+            border-left: 3px solid #2e7d32;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #2e7d32;
+            line-height: 1.6;
+        }
+
+        .warning-box {
+            background: #fff8e1;
+            border-left: 3px solid #f57c00;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 14px;
+            color: #6d4c00;
+            line-height: 1.6;
+        }
+
+        .warning-box strong {
+            color: #e65100;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .footer .footer-logo {
+            height: 32px;
+            opacity: 0.5;
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e8ece8;
+            max-width: 200px;
+            margin: 16px auto;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e8ece8;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 16px;
+            border-bottom: 1px solid #eef1ee;
+            vertical-align: top;
+            color: #444;
+            line-height: 1.55;
+        }
+
+        thead th {
+            background: #f0f7f3;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #2e7d32;
+            white-space: nowrap;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td.label {
+            font-weight: 600;
+            color: #1a1a1a;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .feature-number {
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-row">
+                <img src="https://inventory.caratlogic.com/caratlogic_logo.svg" alt="CaratLogic">
+            </div>
+            <h1>Multi-Page PDFs &amp; RapNet Pricing &mdash; Release Notes</h1>
+            <p class="subtitle">Document PDFs that run over more than one page now repeat your header and footer image on every page, with page numbers and the document number at the bottom of each page. RapNet Refresh Price now prices pairs, parcels and sets by the size of one stone.</p>
+            <div class="release-badge">
+                <span class="dot"></span>
+                November 29, 2026
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="feature-card">
+            <div class="feature-number">01</div>
+            <div class="feature-icon">&#128196;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Header and Footer Image on Every Page</h2>
+            <p>When a document runs over more than one page, every page now starts with your header and ends with your footer image, so each page carries your branding. Before, the header was only on the first page and the footer image only at the end.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Part</th><th>What repeats on every page</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Header</td><td>Your header image, if you uploaded one, and your company details: name, tagline, address, VAT number, logo, email, phone and website. With <strong>Show Header Image Only</strong> on, only the header image repeats.</td></tr>
+                        <tr><td class="label">Footer image</td><td>Your footer image, if you uploaded one, at the bottom of each page, with the same display and position you set.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>Space for the header and footer image is kept free on every page, sized to them, so lines never run underneath.</li>
+                <li>Item table column headings repeat at the top of each page, as before.</li>
+                <li>Your header and footer image are set in <strong>Template Configurations</strong>, as before. Nothing to change.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">02</div>
+            <div class="feature-icon">&#128290;</div>
+            <span class="tag tag-new">New</span>
+            <h2>Page Numbers and Document Number on Every Page</h2>
+            <p>The bottom of every page now shows where the page belongs, so a printed page that gets separated from the rest still says which document it's from.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Bottom left</th><th>Bottom right</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>The document number, e.g. <em>INV-0042</em></td><td>The page number, e.g. <em>Page 2 of 5</em></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Single-page documents show them too, e.g. <em>Page 1 of 1</em>.</p>
+
+            <h3>Page numbers in your PDF language</h3>
+            <p>The page number follows the <strong>Language</strong> set on the template.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Language</th><th>Page number</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">English</td><td>Page 2 of 5</td></tr>
+                        <tr><td class="label">French</td><td>Page 2 sur 5</td></tr>
+                        <tr><td class="label">Dutch</td><td>Pagina 2 van 5</td></tr>
+                        <tr><td class="label">German</td><td>Seite 2 von 5</td></tr>
+                        <tr><td class="label">Polish</td><td>Strona 2 z 5</td></tr>
+                        <tr><td class="label">Thai, Chinese</td><td>Page 2 of 5 (in English)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">03</div>
+            <div class="feature-icon">&#128221;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>A Cleaner Page Layout</h2>
+            <ul class="feature-list">
+                <li><strong>Terms right after the content.</strong> The QR code, terms &amp; conditions, notes and signature now follow straight after the totals and bank details, instead of being pushed to the bottom of the page.</li>
+                <li><strong>More room for your lines.</strong> The space at the left and right of the page is now 5 mm, so tables use more of the page width.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">04</div>
+            <div class="feature-icon">&#128209;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Which PDFs Changed</h2>
+            <p>All the changes above (<strong>01</strong> to <strong>03</strong>) apply to every document PDF:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Area</th><th>PDFs</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Sales</td><td>Invoice, Proforma Invoice, Quotation, Memo Out</td></tr>
+                        <tr><td class="label">Corrections</td><td>Credit Note, Debit Note</td></tr>
+                        <tr><td class="label">Returns</td><td>Memo Out return, Memo In return</td></tr>
+                        <tr><td class="label">Payments</td><td>Payment Receipt</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>Single-line PDFs and the template preview in <strong>Template Configurations</strong> use the same layout.</li>
+                <li>A PDF is created when the document is saved or changed. Documents saved before this release keep their current PDF until they're next updated.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">05</div>
+            <div class="feature-icon">&#128142;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>RapNet Prices for Pairs, Parcels and Sets</h2>
+            <p><strong>Where:</strong> Diamond Inventory &rarr; <strong>More Actions</strong> &rarr; Rapnet &rarr; <strong>Refresh Price</strong></p>
+            <p>RapNet prices a diamond by the size of one stone. Refresh Price used to look up pairs, parcels and sets by their total carat weight, which picked the price for a much bigger stone. It now looks them up by the size of one stone.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Stock type</th><th>Looked up at</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Single</td><td>Its carat weight</td><td>A 1.20 ct stone is priced on the 1.00&ndash;1.49 ct row.</td></tr>
+                        <tr><td class="label">Pair</td><td>Half the carat weight</td><td>A 2.00 ct pair is two 1.00 ct stones, priced on the 1.00&ndash;1.49 ct row, not 2.00&ndash;2.99 ct.</td></tr>
+                        <tr><td class="label">Parcel / Set</td><td>The average stone: carats divided by the pieces in stock</td><td>A 5.00 ct parcel of 10 pieces is priced on the 0.50&ndash;0.69 ct row.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>The price found is a price per carat, so it applies to the full carat weight of the pair, parcel or set.</li>
+                <li>Carat weights are read to 2 decimals, like RapNet's size ranges. A 0.996 ct stone is priced as 0.99 ct.</li>
+                <li>Round diamonds use the Round price list and every other shape uses the Pear price list, as before.</li>
+            </ul>
+            <div class="warning-box">
+                <strong>&#9888; Parcels and sets need a quantity.</strong> Without the number of pieces in stock, the stone size is unknown, so Refresh Price keeps the parcel's or set's current RapNet price. Enter the quantity to get it priced.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <img src="https://inventory.caratlogic.com/caratlogic_logo.svg" alt="CaratLogic" class="footer-logo">
+        <div class="divider"></div>
+        <p><a href="index.html">&larr; All Release Notes</a></p>
+        <p>&copy; 2026 CaratLogic Inc. All rights reserved.</p>
+    </div>
+
+</body>
+</html>
