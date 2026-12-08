@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaratLogic - Release Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 50%, #2e7d32 100%);
+            padding: 40px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #f5f7f5;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .logo-row img {
+            height: 48px;
+            filter: brightness(0) invert(1);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .release-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 16px;
+        }
+
+        .release-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #81c784;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -10px auto 60px;
+            padding: 0 30px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+            border: 1px solid #e8ece8;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(46, 125, 50, 0.08);
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            width: 36px;
+            height: 36px;
+            background: #f0f7f3;
+            color: #2e7d32;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+
+        .feature-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            padding-right: 50px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin: 20px 0 4px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding: 8px 0 8px 28px;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .feature-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 8px;
+            background: #2e7d32;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .feature-list li strong {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .tag-new {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .tag-enhanced {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f7f3, #e8f5e9);
+            border-left: 3px solid #2e7d32;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #2e7d32;
+            line-height: 1.6;
+        }
+
+        .warning-box {
+            background: #fff8e1;
+            border-left: 3px solid #f57c00;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 14px;
+            color: #6d4c00;
+            line-height: 1.6;
+        }
+
+        .warning-box strong {
+            color: #e65100;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .footer .footer-logo {
+            height: 32px;
+            opacity: 0.5;
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e8ece8;
+            max-width: 200px;
+            margin: 16px auto;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e8ece8;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 16px;
+            border-bottom: 1px solid #eef1ee;
+            vertical-align: top;
+            color: #444;
+            line-height: 1.55;
+        }
+
+        thead th {
+            background: #f0f7f3;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #2e7d32;
+            white-space: nowrap;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td.label {
+            font-weight: 600;
+            color: #1a1a1a;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .feature-number {
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        .feature-group {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 44px 0 18px;
+        }
+
+        .feature-group:first-child {
+            margin-top: 14px;
+        }
+
+        .feature-group .group-label {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #2e7d32;
+            background: #e8f5e9;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .feature-group h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-row">
+                <img src="https://inventory.caratlogic.com/caratlogic_logo.svg" alt="CaratLogic">
+            </div>
+            <h1>Broker Choice, Column Order &amp; Invoice Currency Pricing &mdash; Release Notes</h1>
+            <p class="subtitle">Choose the broker on each memo out, invoice and proforma, carry it through to the invoice, issue debit notes in the invoice currency and drag lines into order. Set the column order for gem and diamond imports. And invoices in another currency now add up exactly in that currency, on screen, in the PDF and when you record a payment.</p>
+            <div class="release-badge">
+                <span class="dot"></span>
+                December 8, 2026
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="feature-group">
+            <span class="group-label">Feature 1</span>
+            <h2>A Broker for Each Document, and Lines in Your Order</h2>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">01</div>
+            <div class="feature-icon">&#129309;</div>
+            <span class="tag tag-new">New</span>
+            <h2>Choose the Broker on Memo Outs, Invoices and Proformas</h2>
+            <p><strong>Where:</strong> Create Memo Out, Create Invoice or Create Proforma &rarr; the <strong>Broker</strong> card, above <strong>Create brokerage debit note</strong></p>
+            <p>The broker used to come from the customer and couldn't be changed. Now the <strong>Broker</strong> field starts with the customer's <strong>default broker</strong>, and you can pick another broker, or none, for this document only.</p>
+            <ul class="feature-list">
+                <li><strong>Starts with the default.</strong> Picking a customer fills in their default broker. Change the customer and it switches to the new customer's default.</li>
+                <li><strong>Search any broker.</strong> The list shows your active business contacts of type Broker. The document's own customer isn't offered.</li>
+                <li><strong>No default broker?</strong> You can still pick one for this document.</li>
+                <li><strong>Remove the broker</strong> with the &#10005; next to the field to save the document without a broker.</li>
+                <li><strong>The new broker's brokerage loads.</strong> Choosing a broker brings in their default Brokerage (%) and bank accounts, with the account in the document's currency picked first for <strong>Pay into</strong>. A placeholder shows while they load.</li>
+                <li>The customer's default broker isn't changed.</li>
+            </ul>
+            <div class="highlight-box">A memo out never creates a debit note itself. Its brokerage settings are kept, and the debit note is created when the memo out is converted to an invoice (see <strong>02</strong>).</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">02</div>
+            <div class="feature-icon">&#128260;</div>
+            <span class="tag tag-new">New</span>
+            <h2>Converting Keeps the Document's Broker</h2>
+            <p><strong>Where:</strong> Converting a memo out or a proforma to an invoice</p>
+            <p>The invoice now starts with the broker saved on the memo out or proforma, not the customer's current default.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Example</th><th>Broker</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Customer's default broker</td><td>Broker A</td></tr>
+                        <tr><td class="label">Memo out created with</td><td>Broker B</td></tr>
+                        <tr><td class="label">Memo out converted to an invoice</td><td><strong>Broker B</strong> is selected</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>You can still change or remove the broker on the invoice. What happens to the brokerage debit note depends on your choice:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>On the invoice you</th><th>Brokerage debit note</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Keep the broker</td><td>Set up as saved on the memo out or proforma. The switch, rate and Pay into account are locked, e.g. <em>Turned on in the memo out. Choose a different broker to set up new brokerage.</em></td></tr>
+                        <tr><td class="label">Pick another broker</td><td>Set up as on a new invoice: the new broker's default rate and account, switched on if they have a bank account, and a <strong>Debit Note Template</strong> to choose.</td></tr>
+                        <tr><td class="label">Remove the broker</td><td>No debit note is created.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>The memo out or proforma itself isn't changed.</li>
+                <li>Memo outs saved before this release keep the broker they were created with. One created without a broker converts with the customer's current default broker.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">03</div>
+            <div class="feature-icon">&#9999;&#65039;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Change the Broker on a Saved Memo Out or Invoice</h2>
+            <p><strong>Where:</strong> <strong>Edit Memo Out</strong>, or editing an invoice or proforma &rarr; <strong>Broker</strong> card</p>
+            <ul class="feature-list">
+                <li><strong>Memo outs.</strong> Change or remove the broker. <strong>Save</strong> waits until the new broker's rate and accounts have loaded. Removing the broker also turns off its brokerage debit note.</li>
+                <li><strong>Invoices and proformas.</strong> Change or remove the broker while editing.</li>
+                <li><strong>Pay into resets.</strong> Changing the broker clears the previous broker's bank account, since it belongs to the old broker.</li>
+            </ul>
+            <div class="warning-box">
+                <strong>&#9888; The broker is locked once a debit note exists.</strong> On a final invoice with an active brokerage debit note, the Broker field can't be changed (<em>Broker cannot be changed because this invoice has an active brokerage debit note</em>). Cancel the debit note first from <strong>Transactions &rarr; Debit Notes</strong>.
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">04</div>
+            <div class="feature-icon">&#128203;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Every Page Shows the Document's Own Broker</h2>
+            <p>Lists and details pages now show the broker saved on the document, not the customer's current default.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Where</th><th>What it shows</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Memo Out list</td><td>The <strong>Broker</strong> column shows the memo out's broker.</td></tr>
+                        <tr><td class="label">Memo out details</td><td>The memo out's broker and its brokerage settings.</td></tr>
+                        <tr><td class="label">Invoice details</td><td>A new broker section. With an active debit note it shows <strong>Debit note</strong>, <strong>Rate</strong>, <strong>Calculated on</strong>, <strong>Brokerage payable</strong> and <strong>Pay into</strong>, in the debit note's currency.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>A document with a broker but no debit note shows <strong>Brokerage debit note: Not set</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">05</div>
+            <div class="feature-icon">&#127991;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>&ldquo;Broker&rdquo; Is Now &ldquo;Default Broker&rdquo; on Business Contacts</h2>
+            <p>Since each document can now have its own broker, the broker on a contact is their default: the one filled in on new memo outs, invoices and proformas.</p>
+            <ul class="feature-list">
+                <li>Renamed on the Add and Edit Business Contact form, the Business Contacts list, the contact's details page and the customer card on create pages.</li>
+                <li>A contact without one shows <strong>No default broker</strong>.</li>
+                <li>Contacts of type Broker still have <strong>Brokerage (%)</strong> in its place, as before.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">06</div>
+            <div class="feature-icon">&#128177;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Debit Notes in the Invoice Currency</h2>
+            <p>A brokerage debit note is now in the same currency as its invoice. Before, it was always in your base currency. For example, with a USD base currency, the debit note for a EUR invoice is now in EUR.</p>
+            <ul class="feature-list">
+                <li><strong>Calculated on</strong> is the invoice's subtotal less discount in the invoice currency: the same figures the invoice shows (see <strong>10</strong>).</li>
+                <li>Applies to debit notes created with an invoice, on converting a memo out or proforma, and from <strong>Create Debit Note</strong>, where the invoice's Total, Subtotal and Discount now show in the invoice currency.</li>
+                <li>The broker's bank account in the invoice currency is still picked first for Pay into.</li>
+            </ul>
+            <div class="highlight-box">Existing debit notes keep their currency until their invoice is next edited. The edit recalculates the debit note in the invoice currency and creates a new PDF.</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">07</div>
+            <div class="feature-icon">&#8645;</div>
+            <span class="tag tag-new">New</span>
+            <h2>Drag Lines Into Order</h2>
+            <p><strong>Where:</strong> Creating or editing an invoice, proforma, quotation or memo out &rarr; item lines</p>
+            <p>Drag the &#8942;&#8942; handle at the start of an item line up or down. The order is saved with the document, and its details page and PDF list the lines in that order.</p>
+            <ul class="feature-list">
+                <li><strong>Filtered list?</strong> Dragging pauses while the stock search is filtering the lines. Clear the search to reorder.</li>
+                <li><strong>Edit Memo Out.</strong> Every line can be moved, including lines already returned or invoiced. Their quantities and prices still can't be edited.</li>
+                <li>Moving lines on a memo out doesn't show every line as changed in its history.</li>
+            </ul>
+        </div>
+
+        <div class="feature-group">
+            <span class="group-label">Feature 2</span>
+            <h2>Column Order for Gem and Diamond Imports</h2>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">08</div>
+            <div class="feature-icon">&#128202;</div>
+            <span class="tag tag-new">New</span>
+            <h2>Reorder Columns in Manage Columns</h2>
+            <p><strong>Where:</strong> Gem Inventory or Diamond Inventory &rarr; <strong>Import</strong> &rarr; <strong>Manage Gem Columns</strong> or <strong>Manage Diamond Columns</strong></p>
+            <p>Drag the columns into the order that suits your spreadsheet. The download template and the review table after upload follow it (see <strong>09</strong>).</p>
+            <ul class="feature-list">
+                <li><strong>A handle on every optional column and additional field.</strong> Required columns stay pinned at the top, and other columns can't be dragged above them.</li>
+                <li><strong>Keyboard too.</strong> The handle can be moved with the keyboard as well as the mouse.</li>
+                <li><strong>Searching?</strong> Dragging is off while the search box has text: <em>Clear search to reorder columns</em>.</li>
+                <li><strong>Save</strong> keeps the order together with the column checkboxes and alternate headings. It applies to everyone in your account, with a separate order for gems and for diamonds.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">09</div>
+            <div class="feature-icon">&#128209;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Where Your Column Order Applies</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Where</th><th>Column order</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Download Template</td><td>Required columns first, then every other column and additional field in your order. Unchecked columns are still in the template, as before.</td></tr>
+                        <tr><td class="label">Review table after upload</td><td>Your order. The row number and validation status stay first, and the row actions last.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>Columns in your file are matched by heading, so a file in any column order, including one made from an earlier template, still imports.</li>
+                <li>A column or additional field added later goes to the end until you move it.</li>
+            </ul>
+        </div>
+
+        <div class="feature-group">
+            <span class="group-label">Feature 3</span>
+            <h2>More Accurate Pricing on Invoices in Another Currency</h2>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">10</div>
+            <div class="feature-icon">&#129518;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Invoices in Another Currency Add Up Exactly</h2>
+            <p>When an invoice or proforma is in a currency other than your base currency, its amounts used to be worked out in the base currency and each one converted on its own. A line's price, the VAT or the total could then be a cent or two off from the same sum done in the invoice currency.</p>
+            <p>Now every figure is calculated in the invoice currency and saved with the invoice:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Figure</th><th>How it's calculated</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Line net</td><td>The unit price in the invoice currency, rounded to the cent, &times; carats (or pieces)</td><td>456.69 PLN/ct &times; 0.36 ct = <strong>164.41 PLN</strong>, not 39.97 USD &times; 4.1138 = 164.43 PLN</td></tr>
+                        <tr><td class="label">Subtotal</td><td>The sum of the line nets</td><td>&mdash;</td></tr>
+                        <tr><td class="label">Discount</td><td>The customer discount % of the subtotal, shared across the lines by their net</td><td>&mdash;</td></tr>
+                        <tr><td class="label">VAT</td><td>Each line's rate on its net less its discount, plus VAT on shipping</td><td>314.06 PLN &times; 23% = <strong>72.23 PLN</strong>, not 17.52 USD &times; 4.1237 = 72.25 PLN</td></tr>
+                        <tr><td class="label">Total</td><td>Subtotal &minus; discount + shipping + other charges + VAT</td><td>&mdash;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">11</div>
+            <div class="feature-icon">&#128196;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>The Same Figures on Screen, in the PDF and in Payments</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Where</th><th>What uses the invoice-currency figures</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="label">Create Invoice / Proforma</td><td>The Invoice Summary and <strong>Amount Due</strong> preview exactly what will be saved.</td></tr>
+                        <tr><td class="label">Review &amp; confirm</td><td>Line prices, nets and VAT, shipping cost and totals.</td></tr>
+                        <tr><td class="label">Invoice details</td><td>Lines, summary, <strong>Total in &hellip;</strong>, the overdue banner, and paid and outstanding.</td></tr>
+                        <tr><td class="label">PDF and email</td><td>Lines, VAT, totals and outstanding. <strong>Price per piece</strong> is now the converted unit price, on memo out PDFs too.</td></tr>
+                        <tr><td class="label">Record Payment</td><td>The invoice's total, paid and outstanding.</td></tr>
+                        <tr><td class="label">Brokerage debit note</td><td>Calculated on these figures (see <strong>06</strong>).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="feature-list">
+                <li>Payments and credit notes are still recorded in your base currency. The outstanding amount is the invoice-currency total less what's been paid or credited, converted at the invoice's rate. A fully paid invoice shows 0.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">12</div>
+            <div class="feature-icon">&#128161;</div>
+            <span class="tag tag-enhanced">Enhanced</span>
+            <h2>Good to Know</h2>
+            <ul class="feature-list">
+                <li><strong>Existing invoices are unchanged</strong> until they're edited. Saving an edit recalculates them in the invoice currency, so the saved invoice matches what the edit showed.</li>
+                <li><strong>Changing the currency or rate</strong> recalculates the figures when you save.</li>
+            </ul>
+            <div class="warning-box">
+                <strong>&#9888; Still converted amount by amount, as before:</strong> invoices in your base currency, India GST invoices, invoices with more than one tax component, tax-inclusive prices, and credit notes.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <img src="https://inventory.caratlogic.com/caratlogic_logo.svg" alt="CaratLogic" class="footer-logo">
+        <div class="divider"></div>
+        <p><a href="index.html">&larr; All Release Notes</a></p>
+        <p>&copy; 2026 CaratLogic Inc. All rights reserved.</p>
+    </div>
+
+</body>
+</html>
